@@ -332,3 +332,9 @@ THEMES = [
         ],
     },
 ]
+
+
+# 한밤의 금고 (허니팟 테마)
+from .vault_theme import VAULT_THEME  # noqa: E402
+
+THEMES.append(VAULT_THEME)
