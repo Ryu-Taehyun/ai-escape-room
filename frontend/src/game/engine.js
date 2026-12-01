@@ -1688,6 +1688,11 @@ export class EscapeEngine {
 
     this._updateLights(t, dt);
     this.vaultCameras[this.currentSlot]?.lookAt(this.head.position);
+    if (this.kind === 'vault') {
+      const alarm = (this.alarmUntil || 0) > t;
+      this.hemi.color.setHex(alarm ? 0xff4a3a : 0x9fb6c8);
+      this.hemi.intensity = this.cfg.hemi * (alarm ? 0.6 + 0.6 * Math.abs(Math.sin(t * 9)) : 1);
+    }
     if (this.study) {
       this.study.update(dt, t, Math.max(0, this.currentSlot), playing);
       this.hemi.intensity = this.cfg.hemi * (this.blackoutUntil > t ? 0.35 : 1) + this.study.lightning * 3.5; // 번개 칠 때 방이 번쩍
@@ -1866,6 +1871,16 @@ export class EscapeEngine {
 
   _triggerEvent(t) {
     const cam = this.head.position;
+    if (this.kind === 'vault') {
+      // 허니팟: 짧은 경보 — 방 조명이 붉게 맥동한다 (카메라는 항상 플레이어를 따라본다)
+      this.alarmUntil = t + 2.4;
+      this.addTrauma(0.4);
+      this.fovPunch = 5;
+      this.audio?.sfx('alarm');
+      this.cb.onCaption?.('[경보 — 그런데 아무도 오지 않는다. 그게 더 이상하다]');
+      this.cb.onScare?.('alarm');
+      return;
+    }
     if (this.kind === 'study') {
       // 촛불·샹들리에가 한꺼번에 꺼지고, 어둠 속에 형체가 섰다가 사라진다 + 속삭임
       const sec = 1.4 + this.R() * 0.6;

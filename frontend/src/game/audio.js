@@ -536,6 +536,9 @@ export class GameAudio {
         this._burst({ type: 'highpass', freq: 2000, gain: 0.12, attack: 0.01, decay: 1.2 });
         this._tone({ f0: 50, f1: 30, gain: 0.4, decay: 0.8 });
         break;
+      case 'alarm':
+        for (let i = 0; i < 6; i++) this._tone({ type: 'square', f0: i % 2 ? 660 : 880, gain: 0.045, attack: 0.01, decay: 0.2, delay: i * 0.24 });
+        break;
       case 'rumble':
         this._burst({ type: 'lowpass', freq: 85, gain: 0.5, attack: 0.15, decay: 2.4 });
         this._burst({ type: 'highpass', freq: 3800, gain: 0.06, attack: 0.5, decay: 1.8 });
