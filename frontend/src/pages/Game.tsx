@@ -114,7 +114,7 @@ export default function Game({ sessionId, playerName, onExit, onRestart }: Props
   const [clueDoc, setClueDoc] = useState<ClueDocData | null>(null);
   const [lastClue, setLastClue] = useState<ClueDocData | null>(null);
   const [toast, setToast] = useState<Toast | null>(null);
-  const [scare, setScare] = useState<'' | 'blackout' | 'rumble' | 'ghost'>('');
+  const [scare, setScare] = useState<'' | 'blackout' | 'rumble' | 'ghost' | 'alarm'>('');
   const [stamina, setStamina] = useState({ v: 1, ex: false });
   const [marks, setMarks] = useState<MapMark[]>([]);
   const [captions, setCaptions] = useState<Caption[]>([]);
