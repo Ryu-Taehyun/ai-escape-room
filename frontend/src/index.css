@@ -1098,3 +1098,147 @@ button.big { font-size: 1.2em; padding: 10px 32px; }
 .pz-neutral .pz-tab { color: #9ad; }
 .hint-rule { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: rgba(255, 207, 90, 0.16); border: 1px solid rgba(255, 207, 90, 0.5); color: #ffd98a; font-weight: 700; }
 .pz-study .pz { padding: 22px 26px; }
+
+/* =====================================================================
+   한밤의 금고 (decor: vault) — 짙은 녹색 · 황동 · 대리석, 붉은 녹화 불빛
+   ===================================================================== */
+/* ---- 로비 ---- */
+.lobby2.decor-vault { font-family: 'Gowun Batang', serif; }
+.decor-vault .lobby-bg { background: radial-gradient(ellipse at 50% 15%, #1f3a2c 0%, #0f1c15 50%, #050806 100%); }
+.decor-vault .glow-a { background: #1f6a44; opacity: 0.25; }
+.decor-vault .glow-b { background: #d9b25a; opacity: 0.14; }
+.decor-vault .grain { opacity: 0.08; }
+.decor-vault .particles span { background: #f0d38a; box-shadow: 0 0 6px #d9b25a; }
+.decor-vault .rain { opacity: 0.18; }
+.decor-vault .hero-title { font-family: 'Cinzel', 'Gowun Batang', serif; color: #f2dc9a; text-shadow: 0 2px 0 #5a4214, 0 0 30px rgba(217, 178, 90, 0.35); letter-spacing: 0.06em; }
+.decor-vault .hero-badge { color: #f2dc9a; border-color: #a8812e; background: rgba(10, 30, 20, 0.7); letter-spacing: 0.12em; font-size: 0.8em; font-family: ui-monospace, monospace; }
+.decor-vault .hero-sub { color: #d6dccf; }
+.decor-vault .feature { background: linear-gradient(180deg, rgba(20, 44, 32, 0.92), rgba(10, 24, 17, 0.92)); color: #e6e2d2; border: 1px solid #a8812e; border-radius: 3px; box-shadow: inset 0 0 0 3px rgba(217, 178, 90, 0.08); }
+.decor-vault .feature small { color: #b8c2b0; }
+.decor-vault .feature b { color: #f2dc9a; letter-spacing: 0.04em; }
+.decor-vault .glass { background: linear-gradient(180deg, rgba(16, 34, 25, 0.95), rgba(8, 18, 13, 0.95)); border: 1px solid #a8812e; border-radius: 4px; box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.45), 0 20px 60px #000; color: #e6e2d2; }
+.decor-vault .glass h2 { color: #f2dc9a; }
+.decor-vault .step { background: linear-gradient(180deg, #f0d38a, #a8812e); color: #1a1406; }
+.decor-vault .segmented button { background: rgba(217, 178, 90, 0.05); border-color: #3a5a46; color: #e6e2d2; border-radius: 3px; }
+.decor-vault .segmented button.on { background: linear-gradient(180deg, #f0d38a, #a8812e); color: #1a1406; border-color: #f6dc94; }
+.decor-vault .time-range { accent-color: #d9b25a; }
+.decor-vault .start-btn, .decor-vault .start-btn:hover:not(:disabled) { background: linear-gradient(180deg, #f0d38a, #a8812e); color: #1a1406; border: 1px solid #5a4214; box-shadow: 0 0 24px rgba(217, 178, 90, 0.35); font-family: 'Cinzel', 'Gowun Batang', serif; letter-spacing: 0.1em; }
+.decor-vault .route2 { border-color: #2a4a38; background: rgba(6, 20, 13, 0.45); }
+.decor-vault .node { border-color: #a8812e; color: #f2dc9a; background: #0b1810; }
+.decor-vault .route2 li.final .node { background: #a8812e; color: #1a1406; box-shadow: 0 0 14px #d9b25a; }
+.decor-vault .route2 li:not(:last-child)::after { background: linear-gradient(#a8812e, #1a3326); }
+.decor-vault .howto li { border-left-color: #d9b25a; }
+.decor-vault .code-input { background: #06120c; color: #f2dc9a; border-color: #3a5a46; }
+.decor-vault .sys-log { color: #7fd6a8; font-family: ui-monospace, monospace; }
+.vault-sweep { position: fixed; top: -10%; right: 6%; width: 46vmin; height: 46vmin; z-index: 0; pointer-events: none; transform-origin: 100% 0;
+  background: conic-gradient(from 200deg at 100% 0, transparent 0deg, rgba(255, 240, 200, 0.07) 18deg, transparent 36deg); animation: cam-sweep 7s ease-in-out infinite alternate; }
+@keyframes cam-sweep { from { transform: rotate(-20deg); } to { transform: rotate(35deg); } }
+.rec-dot { position: fixed; top: 16px; right: 20px; z-index: 2; pointer-events: none; color: #ff3a2a; font: 700 0.8em ui-monospace, monospace; letter-spacing: 0.12em; animation: rec-blink 1.2s steps(1) infinite; }
+@keyframes rec-blink { 50% { opacity: 0.15; } }
+.tcard-vault { border-color: #a8812e; }
+
+/* ---- 게임 HUD ---- */
+.theme-vault .fx-grain { opacity: 0.05; }
+.theme-vault .fx-vignette { background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 12, 6, 0.75) 100%); }
+.theme-vault .scare-text { font-family: ui-monospace, monospace; font-size: 1.8em; letter-spacing: 0.08em; color: #ff3a2a; text-shadow: 0 0 14px rgba(255, 40, 20, 0.7); }
+.theme-vault .crosshair.on { border-color: #f2dc9a; box-shadow: 0 0 10px rgba(217, 178, 90, 0.6); }
+.theme-vault .focus-tip { color: #f2ecdc; background: rgba(8, 22, 15, 0.82); border: 1px solid #a8812e; }
+.theme-vault .hud { background: linear-gradient(180deg, rgba(14, 32, 23, 0.9), rgba(6, 16, 11, 0.9)); border: 1px solid #a8812e; color: #e6e2d2; }
+.theme-vault .timer { font-family: ui-monospace, monospace; color: #f2dc9a; text-shadow: 0 0 10px rgba(217, 178, 90, 0.45); }
+.theme-vault .timer.warn { color: #ff4a3a; text-shadow: 0 0 12px rgba(255, 40, 20, 0.8); }
+.theme-vault .hud-progress i.cleared { background: #d9b25a; }
+.theme-vault .hud-progress i.unlocked { background: #3fbf7a; }
+.theme-vault .hud button { background: rgba(20, 44, 32, 0.9); border-color: #a8812e; color: #f2ecdc; }
+.theme-vault .code b { color: #f2dc9a; }
+.theme-vault .objective { color: #f2dc9a; }
+.theme-vault .hud::after { content: '● REC'; position: absolute; right: 10px; bottom: -18px; font: 700 0.7em ui-monospace, monospace; color: #ff3a2a; letter-spacing: 0.1em; animation: rec-blink 1.2s steps(1) infinite; }
+.theme-vault .intro { background: radial-gradient(ellipse at center, rgba(10, 40, 26, 0.55), rgba(2, 6, 4, 0.96)); }
+.theme-vault .intro-card { background: linear-gradient(180deg, #13281d, #0a1610); color: #e6e2d2; border: 1px solid #a8812e; box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.5), 0 20px 60px #000; }
+.theme-vault .intro-eyebrow { color: #7fd6a8; font-family: ui-monospace, monospace; letter-spacing: 0.14em; }
+.theme-vault .intro-title { font-family: 'Gowun Batang', serif; color: #f2dc9a; }
+.theme-vault .intro-line:last-child { color: #ff8a7a; }
+.theme-vault .intro-action { border: 1px solid #f6dc94; color: #1a1406; background: linear-gradient(180deg, #f0d38a, #a8812e); }
+.theme-vault .intro-controls { color: #9aa89e; }
+.theme-vault .toast { background: linear-gradient(180deg, rgba(14, 32, 23, 0.96), rgba(6, 16, 11, 0.96)); border: 1px solid #a8812e; color: #f2ecdc; }
+.theme-vault .toast-good { border-color: #3fbf7a; box-shadow: 0 0 24px rgba(63, 191, 122, 0.3); }
+.theme-vault .chat { background: rgba(6, 18, 12, 0.8); border: 1px solid #2a4a38; }
+.theme-vault .chat-list .sys { color: #7fd6a8; }
+.theme-vault .panel.inventory { background: linear-gradient(180deg, #e9e2cf, #d6cdb5); color: #1c2a22; border: 1px solid #a8812e; box-shadow: inset 0 0 0 6px rgba(15, 58, 40, 0.12), 0 20px 60px #000; }
+.theme-vault .panel.inventory h2 { color: #0f3a28; letter-spacing: 0.08em; }
+.theme-vault .inv-item { background: rgba(255, 255, 250, 0.75); color: #1c2a22; border-left: 3px solid #0f3a28; border-radius: 0; }
+.theme-vault .inv-item.key { border-left-color: #a8812e; background: rgba(242, 220, 154, 0.55); }
+.theme-vault .inventory .muted, .theme-vault .inv-item small, .theme-vault .inv-room h3 small { color: #4a5a50; }
+.theme-vault .inventory button, .theme-vault .map-panel button { background: #0f3a28; color: #f2dc9a; border-color: #a8812e; }
+.theme-vault .map-panel { background: repeating-linear-gradient(0deg, transparent 0 23px, rgba(120, 170, 220, 0.18) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(120, 170, 220, 0.18) 23px 24px), #0f2a44; color: #e6eef8; border: 1px solid #6a9ac8; }
+.theme-vault .result-overlay { background: radial-gradient(ellipse, rgba(10, 40, 26, 0.6), rgba(2, 6, 4, 0.97)); }
+.theme-vault .panel.result { background: linear-gradient(180deg, #13281d, #0a1610); color: #e6e2d2; border: 1px solid #a8812e; }
+.theme-vault .result h1 { color: #f2dc9a; font-family: 'Gowun Batang', serif; }
+.theme-vault .panel.result button.primary { background: linear-gradient(180deg, #f0d38a, #a8812e); border-color: #5a4214; color: #1a1406; }
+/* 경보: 화면 가장자리가 붉게 두 번 깜빡이고 REC 표시가 커진다 */
+.fx-alarm .fx-flash { animation: alarm-flash 1.8s; background: radial-gradient(ellipse at center, transparent 40%, rgba(255, 20, 10, 0.55) 100%); }
+@keyframes alarm-flash { 0%, 40%, 80% { opacity: 1; } 20%, 60%, 100% { opacity: 0; } }
+.theme-vault.fx-alarm .hud { border-color: #ff3a2a; box-shadow: 0 0 18px rgba(255, 40, 20, 0.5); }
+
+/* ---- 보안 단말기 창 (퍼즐) ---- */
+.pz-vault .pz { background: linear-gradient(180deg, #1a1612, #0e0c09); color: #e6e2d2; border: 2px solid #a8812e; border-radius: 10px; box-shadow: 0 0 0 6px #2a2216, inset 0 0 0 2px #000, 0 30px 80px #000; }
+.pz-vault .pz-head { font-family: ui-monospace, monospace; letter-spacing: 0.16em; color: #f2dc9a; }
+.pz-vault .pz-tab { color: #7fd6a8; }
+.pz-vault .pz-screen { background: #04140f; color: #9fe6c0; border: 1px solid #1f5a3e; border-radius: 4px; font-family: ui-monospace, monospace; box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8); }
+.pz-vault .pz-boot p:nth-child(3) { color: #ff8a7a; }
+.pz-vault .pz-question { background: rgba(217, 178, 90, 0.08); border-left: 3px solid #d9b25a; color: #f2ecdc; }
+.pz-vault .pz-clue, .pz-vault .pz-hint { border-left: 2px solid #1f5a3e; }
+.pz-vault .pz-input input { background: #020a07; color: #5dff9a; border: 2px solid #a8812e; border-radius: 6px; font-family: ui-monospace, monospace; letter-spacing: 0.5em; text-align: center; font-size: 1.5em; box-shadow: inset 0 2px 10px #000; }
+.pz-vault .pz-input input::placeholder { color: rgba(93, 255, 154, 0.3); letter-spacing: 0.1em; font-size: 0.6em; }
+.pz-vault .pz-btn, .pz-vault .pz-close { background: linear-gradient(180deg, #2a2a26, #161512); border: 1px solid #a8812e; color: #f2dc9a; font-family: ui-monospace, monospace; }
+.pz-vault .pz-btn.primary { background: linear-gradient(180deg, #f0d38a, #a8812e); color: #1a1406; }
+.pz-vault .pz-prompt { color: #d9b25a; font-size: 1.4em; }
+.pz-vault .pz-message.bad { color: #ff5a4a; font-family: ui-monospace, monospace; }
+.pz-vault .pz-message.good { color: #5dff9a; font-family: ui-monospace, monospace; }
+.pz-vault .pz-denied { animation: lock-shake 0.4s; }
+/* 힌트 = 내부자 무전 (문제 창의 단말기 화면과 다른 무전기 카드) */
+.pz-vault .pz-hintbox { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 6px), linear-gradient(180deg, #2b2f2c, #191c1a); color: #e6eee8; border: 2px solid #4a524c; border-radius: 14px; box-shadow: 0 0 0 3px #0c0e0d, 0 14px 30px rgba(0, 0, 0, 0.5); font-family: ui-monospace, monospace; }
+.pz-vault .pz-hintbox::before { content: '📻 CH.07 · 암호화'; position: absolute; top: -11px; left: 14px; padding: 1px 8px; font-size: 0.72em; letter-spacing: 0.1em; background: #191c1a; color: #ffb84a; border: 1px solid #4a524c; border-radius: 999px; }
+.pz-vault .hb-title { color: #ffb84a; letter-spacing: 0.08em; }
+.pz-vault .hb-item { background: rgba(255, 184, 74, 0.07); border-left: 2px solid #ffb84a; }
+.pz-vault .hb-no { background: #ffb84a; color: #1a1406; }
+.pz-vault .hb-btn { border-color: #ffb84a; background: rgba(255, 184, 74, 0.14); }
+.pz-vault .hb-btn.danger { border-color: #ff5a4a; background: rgba(255, 60, 40, 0.3); }
+
+/* ---- 미니게임 ---- */
+.mg-vault .mg-frame { background: linear-gradient(180deg, #23302a, #121a16); border: 3px solid #a8812e; border-radius: 8px; box-shadow: 0 0 0 4px #0a0f0c, 0 30px 80px #000; color: #e6e2d2; }
+.mg-vault h2 { color: #f2dc9a; letter-spacing: 0.06em; }
+.mg-vault .mg-stage { background: #06100b; border: 1px solid #2a4a38; border-radius: 4px; }
+.mg-vault .seq-btn { background: radial-gradient(circle at 50% 40%, #3a4a42, #141c18); border: 3px solid #a8812e; }
+.mg-vault .seq-btn.lit { background: radial-gradient(circle, #fff6d4, #f0c050); box-shadow: 0 0 30px #f0c050; }
+.mg-vault .timing-bar { background: linear-gradient(90deg, #141c18, #2a3a32, #141c18); border: 1px solid #a8812e; }
+.mg-vault .timing-zone { background: rgba(93, 255, 154, 0.4); }
+.mg-vault .timing-needle { background: #f2dc9a; box-shadow: 0 0 10px #f2dc9a; }
+.mg-vault button.primary, .mg-vault .panel-head button { background: linear-gradient(180deg, #f0d38a, #a8812e); color: #1a1406; border-color: #5a4214; }
+
+/* ---- 단서 카드: 한밤의 금고 ---- */
+.doc-head { margin: -8px 0 10px; padding-bottom: 6px; font: 700 0.72em ui-monospace, monospace; letter-spacing: 0.14em; border-bottom: 1px dashed currentColor; opacity: 0.75; }
+.theme-vault .doc-stamp { border: 3px double #b8231a; color: #b8231a; border-radius: 4px; font-family: 'Gowun Batang', serif; letter-spacing: 0.1em; background: rgba(184, 35, 26, 0.06); }
+/* 단말기 출력지: 감열지 영수증 (지그재그 아래끝) */
+.doc-receipt { width: min(300px, 74vw); background: #f7f5ee; color: #222; transform: translateY(-50%) rotate(1deg);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 10px repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 10px repeat-x; }
+.doc-receipt .doc-text { font-family: ui-monospace, 'D2Coding', monospace; font-size: 0.98em; line-height: 1.5; }
+.doc-receipt .doc-head { text-align: center; border-bottom-style: dashed; }
+/* 고객 장부: 줄 친 장부 용지 + 붉은 여백선 */
+.doc-ledger { background: repeating-linear-gradient(180deg, transparent 0 25px, rgba(60, 90, 140, 0.28) 25px 26px), linear-gradient(90deg, transparent 0 38px, rgba(180, 30, 30, 0.45) 38px 39px, transparent 39px), #efe7d2; color: #1c1810; border: 1px solid #6a5a3a; border-top: 14px solid #0f3a28; }
+.doc-ledger .doc-text { padding-left: 34px; font-family: ui-monospace, monospace; font-size: 1em; line-height: 26px; }
+.doc-ledger .doc-head { color: #0f3a28; padding-left: 34px; }
+/* 본사 공문: 녹색 머리띠 + 직인 */
+.doc-notice { background: #f4efe2; color: #1b2a22; border: 1px solid #a8812e; box-shadow: inset 0 0 0 5px #f4efe2, inset 0 0 0 6px rgba(168, 129, 46, 0.6), 0 14px 40px rgba(0, 0, 0, 0.6); transform: translateY(-50%) rotate(0deg); }
+.doc-notice .doc-head { margin: -26px -26px 12px; padding: 8px 26px; background: #0f3a28; color: #f2dc9a; border: none; opacity: 1; }
+.doc-notice .doc-text { font-family: 'Gowun Batang', serif; }
+.doc-notice::after { content: '印'; position: absolute; left: 22px; bottom: 10px; width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid #b8231a; border-radius: 50%; color: #b8231a; font-weight: 700; opacity: 0.7; transform: rotate(-12deg); }
+/* 정책 카드: 플라스틱 카드 + 금색 IC 칩 */
+.doc-policy { background: linear-gradient(135deg, #1f4a36, #0f2a1e 60%, #163828); color: #eef0e6; border-radius: 14px; border: 1px solid #a8812e; transform: translateY(-50%) rotate(-2deg); }
+.doc-policy .doc-head { color: #f2dc9a; border-color: rgba(242, 220, 154, 0.4); }
+.doc-policy::before { content: ''; position: absolute; right: 22px; top: 22px; width: 38px; height: 28px; border-radius: 5px; background: linear-gradient(135deg, #f6dc94, #a8812e); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3); }
+.doc-policy .doc-text { font-family: ui-monospace, monospace; font-size: 1em; }
+/* 구겨진 메모 */
+.doc-memo { background: radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.5), transparent 50%), linear-gradient(115deg, #ece4cf 0 30%, #ddd3ba 31% 55%, #ebe2cb 56%), #ece4cf; color: #23263a; transform: translateY(-50%) rotate(-3deg); }
+.doc-memo .doc-text { font-family: 'Nanum Pen Script', cursive; font-size: 1.75em; line-height: 1.2; }
+.doc-memo .doc-text div:last-child { color: #8a1a14; }

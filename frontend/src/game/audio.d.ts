@@ -1,9 +1,9 @@
 export type SfxName =
   | 'step' | 'clue' | 'type' | 'open' | 'success' | 'fail' | 'key'
-  | 'locked' | 'door' | 'scare' | 'rumble' | 'spark' | 'breath' | 'mark' | 'thunder';
+  | 'locked' | 'door' | 'scare' | 'rumble' | 'spark' | 'breath' | 'mark' | 'thunder' | 'alarm';
 
 export declare class GameAudio {
-  constructor(kind?: 'study' | 'horror' | 'egypt' | 'neutral');
+  constructor(kind?: 'study' | 'horror' | 'egypt' | 'vault' | 'neutral');
   readonly kind: string;
   muted: boolean;
   start(): void;

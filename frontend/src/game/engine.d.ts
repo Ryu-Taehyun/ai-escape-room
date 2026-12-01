@@ -68,7 +68,7 @@ export interface EngineOptions {
   onLockChange?: (locked: boolean) => void;
   onFocusChange?: (target: InteractTarget | null) => void;
   /** 공포·붉은 서재: 정전(blackout), 붉은 서재: 액자 귀신(ghost), 이집트: 지진(rumble) */
-  onScare?: (kind: 'blackout' | 'rumble' | 'ghost') => void;
+  onScare?: (kind: 'blackout' | 'rumble' | 'ghost' | 'alarm') => void;
 }
 
 export declare const ROOM_SIZE: number;

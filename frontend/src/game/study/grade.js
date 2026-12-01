@@ -6,6 +6,7 @@
 export const GRADE_PRESETS = {
   study: { desaturate: 0.22, vignette: 1.0, grain: 0.045, aberration: 0.0018, warm: 1 },
   horror: { desaturate: 0.35, vignette: 1.1, grain: 0.06, aberration: 0.0012, warm: 0 },
+  vault: { desaturate: 0.12, vignette: 0.9, grain: 0.03, aberration: 0.0008, warm: 1 },
 };
 
 export function makeGradeShader(preset) {

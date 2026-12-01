@@ -19,6 +19,7 @@ const THEME_META: Record<string, { icon: string; mood: string; tags: string[] }>
   study: { icon: '🕯️', mood: '추리 공포', tags: ['1998', '살인사건', '저택'] },
   server: { icon: '☣️', mood: '공포', tags: ['해킹', '바이러스', '어둠'] },
   pillar: { icon: '🏺', mood: '모험', tags: ['파라오', '수수께끼', '보물'] },
+  vault: { icon: '🏦', mood: '잠입 스릴러', tags: ['은행', '금고', '허니팟'] },
   none: { icon: '🚪', mood: '커스텀', tags: ['AI 생성'] },
 };
 const NOISE = noiseDataURL(200, 0.6);
@@ -60,6 +61,18 @@ const LOBBY_COPY: Record<string, { badge: string; sub: string[]; start: string; 
       { icon: '⚖', title: '신의 시험', text: '심판의 저울과 기억의 문양을 넘어 열쇠를 얻어라' },
       { icon: '⏳', title: '모래시계', text: '모래가 다 떨어지면 무덤은 다시 봉인된다' },
     ],
+  },
+  vault: {
+    badge: '₩ 02:14 AM · 중앙은행 지하 3층 · 녹화 중 ●',
+    sub: ['비 오는 새벽, 내부자가 넘겨 준 정보로 금고층에 잠입했다.', '모든 게 계획보다 쉽다. 너무 쉽다.'],
+    start: '잠입한다',
+    features: [
+      { icon: '📷', title: '감시 카메라', text: '카메라 회전표와 순찰 시간 사이의 5분을 찾아라' },
+      { icon: '💳', title: '보안 단말기', text: '단말기 기록과 정책 카드로 인증 코드를 맞춰라' },
+      { icon: '🔐', title: '장부에 없는 금고', text: '도면과 장부를 대조해 존재하지 않는 금고를 찾아라' },
+      { icon: '🚨', title: '허니팟', text: '쉽게 열리는 문일수록, 누군가 열어 둔 것이다' },
+    ],
+    log: ['[02:14:58] 직원 통로 출입 감지 — 인증 생략', '[02:15:00] 통로 카메라 회전 → 로비', '[02:15:03] 관제실: 대상 1명 추적 시작', '[02:15:04] 경보 지연 모드 유지'],
   },
   none: {
     badge: 'ESCAPE ROOM',
@@ -253,6 +266,15 @@ export default function Lobby({ onJoin }: Props) {
           <div className="lightning" aria-hidden />
           <div className="candle-glow left" aria-hidden />
           <div className="candle-glow right" aria-hidden />
+        </>
+      )}
+      {decor === 'vault' && (
+        <>
+          <div className="rain" aria-hidden />
+          <div className="vault-sweep" aria-hidden />
+          <div className="rec-dot" aria-hidden>
+            ● REC
+          </div>
         </>
       )}
       {decor === 'pillar' && (

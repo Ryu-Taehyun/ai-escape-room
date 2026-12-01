@@ -153,6 +153,7 @@ function ConceptEditor({ theme, token, run }: { theme: ThemeFull; token: string;
             <option value="study">study (붉은 서재)</option>
             <option value="server">server (공포)</option>
             <option value="pillar">pillar (파라오)</option>
+            <option value="vault">vault (한밤의 금고)</option>
             <option value="none">none</option>
           </select>
         </label>

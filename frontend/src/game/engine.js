@@ -28,6 +28,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RGBShiftShader } from 'three/addons/shaders/RGBShiftShader.js';
 import * as TX from './textures.js';
 import { StudyWorld } from './study/studyWorld.js';
+import { VaultWorld } from './vault/vaultWorld.js';
 import { createFlashlightModel } from './study/flashlightModel.js';
 import { makeGradeShader, GRADE_PRESETS } from './study/grade.js';
 import * as ST from './study/studyTextures.js';
@@ -52,6 +53,7 @@ const THEME_CFG = {
   study: { fog: 0x1c0d0b, density: 0.03, ambient: 0.08, hemi: 2.1, exposure: 1.45, roomLight: 0xffb070 },
   horror: { fog: 0x040506, density: 0.072, ambient: 0.05, hemi: 0.05, exposure: 1.25, roomLight: 0xcfe6ff },
   egypt: { fog: 0x1a1108, density: 0.045, ambient: 0.16, hemi: 0.22, exposure: 1.15, roomLight: 0xff9a4a },
+  vault: { fog: 0x0b0906, density: 0.035, ambient: 0.1, hemi: 0.9, exposure: 1.3, roomLight: 0xffd6a0 },
   neutral: { fog: null, density: 0.04, ambient: 0.35, hemi: 0.25, exposure: 1.0, roomLight: 0xffffff },
 };
 
@@ -98,7 +100,7 @@ export class EscapeEngine {
     this.container = container;
     this.rooms = options.rooms.map((r) => ({ ...r }));
     this.style = options.style;
-    this.kind = this.style.decor === 'study' ? 'study' : this.style.decor === 'server' ? 'horror' : this.style.decor === 'pillar' ? 'egypt' : 'neutral';
+    this.kind = this.style.decor === 'study' ? 'study' : this.style.decor === 'server' ? 'horror' : this.style.decor === 'pillar' ? 'egypt' : this.style.decor === 'vault' ? 'vault' : 'neutral';
     this.cfg = THEME_CFG[this.kind];
     this.cb = options;
     this.audio = options.audio || null;
@@ -196,7 +198,7 @@ export class EscapeEngine {
     this.renderer.setSize(w, h);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = this.cfg.exposure;
-    this.renderer.shadowMap.enabled = (this.kind === 'horror' || this.kind === 'study') && this.quality !== 'low';
+    this.renderer.shadowMap.enabled = (this.kind === 'horror' || this.kind === 'study' || this.kind === 'vault') && this.quality !== 'low';
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(this.renderer.domElement);
 
@@ -212,6 +214,7 @@ export class EscapeEngine {
     this.center = new THREE.Vector2(0, 0);
 
     if (this.kind === 'study') this.study = new StudyWorld(this);
+    if (this.kind === 'vault') this.vault = new VaultWorld(this);
     this._buildWorld();
     this._buildHandLight();
     this._buildDust();
@@ -266,6 +269,7 @@ export class EscapeEngine {
 
   _wallMat(width) {
     if (this.study) return this.study.wallMat(width);
+    if (this.vault) return this.vault.wallMat(width);
     const rw = Math.max(0.25, width / (this.kind === 'egypt' ? 5 : 4));
     if (this.kind === 'egypt') return this._mat('sandwall', () => TX.sandstoneWall(21), [rw, 1], { bump: 0.05, rough: 0.95 });
     const color = this.kind === 'neutral' ? new THREE.Color(this.style.wall).getHex() : 0xffffff;
@@ -310,14 +314,16 @@ export class EscapeEngine {
     const cx = (minX + maxX) / 2;
 
     this.scene.add(new THREE.AmbientLight(K === 'egypt' ? 0xffd8a8 : 0xffffff, this.cfg.ambient));
-    this.hemi = K === 'study' ? new THREE.HemisphereLight(0x8e6a5e, 0x2e1812, this.cfg.hemi) : new THREE.HemisphereLight(K === 'egypt' ? 0xffc890 : 0x9fb6c8, K === 'egypt' ? 0x3a2410 : 0x0b0b0b, this.cfg.hemi);
+    this.hemi = K === 'study' ? new THREE.HemisphereLight(0x8e6a5e, 0x2e1812, this.cfg.hemi) : K === 'vault' ? new THREE.HemisphereLight(0xc9b48a, 0x1b2a22, this.cfg.hemi) : new THREE.HemisphereLight(K === 'egypt' ? 0xffc890 : 0x9fb6c8, K === 'egypt' ? 0x3a2410 : 0x0b0b0b, this.cfg.hemi);
     this.scene.add(this.hemi);
     if (this.study) this.study.buildLightPool();
 
     // 바닥 / 천장
     const floorMat = this.study
       ? this.study.floorMat(total)
-      : K === 'egypt'
+      : this.vault
+        ? this.vault.floorMat(total)
+        : K === 'egypt'
         ? this._mat('sandfloor', () => TX.sandFloor(22), [total / 5, 2], { bump: 0.04, rough: 1 })
         : this._mat('tiles', () => TX.floorTiles(2), [total / 2.5, ROOM_SIZE / 2.5], { bump: 0.03, rough: 0.75, color: K === 'neutral' ? new THREE.Color(s.floor).getHex() : 0xffffff });
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(total, ROOM_SIZE), floorMat);
@@ -327,7 +333,9 @@ export class EscapeEngine {
 
     const ceilMat = this.study
       ? this.study.ceilMat(total)
-      : K === 'egypt'
+      : this.vault
+        ? this.vault.ceilMat(total)
+        : K === 'egypt'
         ? this._mat('ceil-stone', () => TX.roughCeiling(23), [total / 4, 2.5], { bump: 0.05, rough: 1 })
         : this._mat('ceil-tiles', () => TX.ceilingTiles(3), [total / 2.4, ROOM_SIZE / 2.4], { rough: 0.95 });
     const ceil = new THREE.Mesh(new THREE.PlaneGeometry(total, ROOM_SIZE), ceilMat);
@@ -378,6 +386,7 @@ export class EscapeEngine {
       if (K === 'horror') this._decorHorror(i, x, room);
       else if (K === 'egypt') this._decorEgypt(i, x, room);
       else if (K === 'study') this.study.decorate(i, x, room);
+      else if (K === 'vault') this.vault.decorate(i, x, room);
       this._buildRoomSign(i, x, room);
     });
   }
@@ -424,7 +433,7 @@ export class EscapeEngine {
         }
       }
     } else {
-      const mat = K === 'horror' ? this._mat('metaldoor', () => TX.metalDoor(4), [1, 1], { bump: 0.05, rough: 0.55, metal: 0.55 }) : this._plain(0x3a3a3a, 0.4, 0.6);
+      const mat = K === 'horror' ? this._mat('metaldoor', () => TX.metalDoor(4), [1, 1], { bump: 0.05, rough: 0.55, metal: 0.55 }) : K === 'vault' ? this.vault.doorMat(isExit) : this._plain(0x3a3a3a, 0.4, 0.6);
       doorMesh = this._box(WALL_T * 0.7, DOOR_H, DOOR_W, mat, 0, DOOR_H / 2, 0, group);
       // 경고 줄무늬 문틀 + 키패드
       if (K === 'horror') {
@@ -433,6 +442,12 @@ export class EscapeEngine {
           this._box(0.06, DOOR_H + 0.1, 0.12, stripe, wx + side * 0.13, (DOOR_H + 0.1) / 2, DOOR_W / 2 + 0.06);
           this._box(0.06, DOOR_H + 0.1, 0.12, stripe, wx + side * 0.13, (DOOR_H + 0.1) / 2, -DOOR_W / 2 - 0.06);
         }
+      }
+      if (K === 'vault') {
+        // 황동 문틀
+        const brass = this._plain(0xb08a3a, 0.3, 0.85);
+        this._box(0.32, 0.1, DOOR_W + 0.2, brass, wx, DOOR_H + 0.05, 0);
+        for (const side of [-1, 1]) this._box(0.32, DOOR_H, 0.08, brass, wx, DOOR_H / 2, side * (DOOR_W / 2 + 0.04));
       }
       indicatorMat = new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0xff1a10, emissiveIntensity: 2.2 });
       for (const side of [-1, 1]) {
@@ -443,7 +458,7 @@ export class EscapeEngine {
     }
     group.position.set(wx, 0, 0);
     this.scene.add(group);
-    const doorLabel = K === 'study' ? (isExit ? '출구 철문' : '나무 문') : isExit ? (K === 'egypt' ? '태양의 문' : '비상 탈출구') : K === 'egypt' ? '돌문' : '보안 철문';
+    const doorLabel = K === 'vault' ? (isExit ? '비상구 강철문' : '보안 강철문') : K === 'study' ? (isExit ? '출구 철문' : '나무 문') : isExit ? (K === 'egypt' ? '태양의 문' : '비상 탈출구') : K === 'egypt' ? '돌문' : '보안 철문';
     doorMesh.userData = { target: { kind: 'door', slot, label: doorLabel } };
     this.interactables.push(doorMesh);
     const door = { group, mesh: doorMesh, index: slot, open: false, indicatorMat, isExit, wx, pivot: group.userData.pivot || null };
@@ -467,7 +482,9 @@ export class EscapeEngine {
 
   _buildRoomLighting(i, x, room) {
     const K = this.kind;
-    if (K === 'study') {
+    if (K === 'vault') {
+      this.vault.buildRoomLighting(i, x, room);
+    } else if (K === 'study') {
       this.study.buildRoomLighting(i, x, room);
     } else if (K === 'horror') {
       const patterns = ['flicker', 'buzz', 'dying', 'flicker', 'buzz'];
@@ -546,7 +563,7 @@ export class EscapeEngine {
     }
     const plate = new THREE.Mesh(
       new THREE.PlaneGeometry(2.2, 0.55),
-      new THREE.MeshStandardMaterial({ map: this._texture(`sign-${i}-${room.name}`, () => TX.signPlate(`${i + 1}. ${room.name}`, K, 40 + i)), roughness: 0.7, metalness: K === 'horror' || K === 'study' ? 0.4 : 0 }),
+      new THREE.MeshStandardMaterial({ map: this._texture(`sign-${i}-${room.name}`, () => TX.signPlate(`${i + 1}. ${room.name}`, K, 40 + i)), roughness: 0.7, metalness: K === 'horror' || K === 'study' || K === 'vault' ? 0.4 : 0 }),
     );
     plate.position.set(x, 3.15, -HALF + 0.12);
     plate.userData.noShadow = true;
@@ -555,7 +572,7 @@ export class EscapeEngine {
 
   // ============================================================ 상호작용 오브젝트
   _glint(x, y, z) {
-    const color = this.kind === 'egypt' || this.kind === 'study' ? 0xffd27a : this.kind === 'horror' ? 0xcfe8ff : new THREE.Color(this.style.accent).getHex();
+    const color = this.kind === 'egypt' || this.kind === 'study' || this.kind === 'vault' ? 0xffd27a : this.kind === 'horror' ? 0xcfe8ff : new THREE.Color(this.style.accent).getHex();
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: this._texture('glow', () => TX.glowSprite()), color, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
     s.scale.set(0.2, 0.2, 1);
     s.position.set(x, y, z);
@@ -568,6 +585,14 @@ export class EscapeEngine {
 
   _buildPuzzleObject(slot, x) {
     const K = this.kind;
+    if (K === 'vault') {
+      const { group: kiosk, indicator, screen } = this.vault.buildPuzzle(slot, x);
+      this.vault.addHitBox(kiosk, { minTop: 1.6 });
+      kiosk.userData.target = { kind: 'puzzle', slot, label: '보안 단말기' };
+      this.markers[slot] = { kind: 'lock', mat: indicator, vault: screen };
+      this.interactables.push(kiosk);
+      return;
+    }
     if (K === 'study') {
       const { group: desk, indicator } = this.study.buildPuzzle(slot, x, this.rooms[slot]);
       this.study.addHitBox(desk, { minTop: 1.3 });
@@ -625,9 +650,10 @@ export class EscapeEngine {
     const lx = clamp(px, -4.4, 4.4);
     const lz = clamp(pz, -4.4, 4.4);
     const wx = x + lx;
-    if (K === 'study') {
-      const built = this.study.buildClue(slot, x, clue, lx, lz);
-      this.study.addHitBox(built.group);
+    if (K === 'study' || K === 'vault') {
+      const world = K === 'study' ? this.study : this.vault;
+      const built = world.buildClue(slot, x, clue, lx, lz);
+      world.addHitBox(built.group);
       built.group.userData.target = { kind: 'clue', slot, id: clue.id, label: clue.label };
       this.interactables.push(built.group);
       const glint = this._glint(built.glint[0], built.topY, built.glint[1]);
@@ -800,9 +826,10 @@ export class EscapeEngine {
 
   _buildMinigameObject(slot, x, minigame) {
     const K = this.kind;
-    if (K === 'study') {
-      const { group: g, glowMat: gm, topY: ty } = this.study.buildMinigame(slot, x, minigame);
-      this.study.addHitBox(g);
+    if (K === 'study' || K === 'vault') {
+      const world = K === 'study' ? this.study : this.vault;
+      const { group: g, glowMat: gm, topY: ty } = world.buildMinigame(slot, x, minigame);
+      world.addHitBox(g);
       g.userData.target = { kind: 'minigame', slot, label: minigame.title };
       this.interactables.push(g);
       const gl = this._glint(x + MINIGAME_POS[0], ty, MINIGAME_POS[1]);
@@ -1301,7 +1328,7 @@ export class EscapeEngine {
       const open = door.isExit ? room?.status === 'cleared' : !!next && next.status !== 'locked';
       if (open && !door.open && !instant) {
         this.audio?.sfx('door');
-        this.cb.onCaption?.(this.kind === 'egypt' ? '[돌문이 갈리며 열린다]' : this.kind === 'study' ? '[삐걱 — 낡은 문이 천천히 열린다]' : '[철문이 유압 소리를 내며 열린다]');
+        this.cb.onCaption?.(this.kind === 'egypt' ? '[돌문이 갈리며 열린다]' : this.kind === 'study' ? '[삐걱 — 낡은 문이 천천히 열린다]' : this.kind === 'vault' ? '[잠금 볼트가 하나씩 풀리고 강철문이 미끄러진다]' : '[철문이 유압 소리를 내며 열린다]');
         this.addTrauma(this.kind === 'egypt' ? 0.55 : 0.3);
       }
       door.open = open;
@@ -1314,6 +1341,7 @@ export class EscapeEngine {
       const solved = room.status === 'cleared' || room.puzzle_solved;
       if (m?.kind === 'crt') m.mode = solved ? 'granted' : 'locked';
       if (m?.kind === 'tablet') m.solved = solved;
+      if (m?.vault) m.vault.mode = solved ? 'granted' : 'locked';
       if (m?.kind === 'lock') m.mat.emissive.set(solved ? 0x33ff66 : room.status === 'locked' ? 0x331008 : 0xff2a10);
       if (m?.kind === 'plain') m.mat.emissive.set(solved ? 0x33ff66 : room.status === 'locked' ? 0x555555 : accent);
       for (const clue of room.clues || []) {
@@ -1366,14 +1394,14 @@ export class EscapeEngine {
     outline.edgeStrength = 3.2;
     outline.edgeGlow = 0.6;
     outline.edgeThickness = 1.4;
-    outline.visibleEdgeColor.set(this.kind === 'egypt' ? 0xffd27a : this.kind === 'study' ? 0xffc27a : 0xcfe8ff);
+    outline.visibleEdgeColor.set(this.kind === 'egypt' || this.kind === 'vault' ? 0xffd27a : this.kind === 'study' ? 0xffc27a : 0xcfe8ff);
     outline.hiddenEdgeColor.set(0x222222);
     composer.addPass(outline);
     this.outline = outline;
     if (this.quality === 'high') {
       // 빛번짐: CRT 화면·횃불·비상등
       // 빛번짐은 절반 해상도로 계산 (팀원 프로젝트 방식, 가볍게)
-      composer.addPass(new UnrealBloomPass(new THREE.Vector2(w / 2, h / 2), this.kind === 'egypt' ? 0.45 : this.kind === 'study' ? 0.3 : 0.6, 0.5, this.kind === 'study' ? 0.9 : 0.82));
+      composer.addPass(new UnrealBloomPass(new THREE.Vector2(w / 2, h / 2), this.kind === 'egypt' ? 0.45 : this.kind === 'study' || this.kind === 'vault' ? 0.3 : 0.6, 0.5, this.kind === 'study' || this.kind === 'vault' ? 0.9 : 0.82));
       if (this.kind === 'horror') {
         const rgb = new ShaderPass(RGBShiftShader);
         rgb.uniforms.amount.value = 0.0012;
@@ -1661,6 +1689,7 @@ export class EscapeEngine {
     }
 
     this._updateLights(t, dt);
+    if (this.vault) this.vault.update(dt, t, Math.max(0, this.currentSlot), this.head.position);
     if (this.study) {
       this.study.update(dt, t, Math.max(0, this.currentSlot), playing);
       this.hemi.intensity = this.cfg.hemi * (this.blackoutUntil > t ? 0.35 : 1) + this.study.lightning * 3.5; // 번개 칠 때 방이 번쩍
@@ -1805,6 +1834,12 @@ export class EscapeEngine {
         level = 0.85 + 0.15 * Math.sin(t * 50);
       }
       if (blackout) level = 0;
+      if (this.vault) {
+        // 경보 중에는 방 조명이 붉게 맥동한다
+        const a = this.vault.alarmLevel;
+        rl.light.color.setHex(a > 0 ? 0xff3a22 : this.cfg.roomLight);
+        if (a > 0) level = 0.35 + 0.65 * a;
+      }
       rl.light.intensity = rl.base * level;
       for (const m of rl.tubes) m.emissiveIntensity = 2.4 * level;
       if (rl.beacon) {
@@ -1839,6 +1874,17 @@ export class EscapeEngine {
 
   _triggerEvent(t) {
     const cam = this.head.position;
+    if (this.kind === 'vault') {
+      // 허니팟: 짧은 경보 — 경보등이 돌고, 모든 CCTV 가 동시에 플레이어를 본다
+      this.vault.alarm(t, 2.4 + this.R() * 0.8);
+      this.addTrauma(0.4);
+      this.fovPunch = 5;
+      this.audio?.sfx('alarm');
+      const lines = ['[경보음 — 천장의 카메라들이 일제히 이쪽을 본다]', '[삐— 짧은 경보. 아무도 오지 않는다. 그게 더 이상하다]', '[무전 잡음: "…그대로 둬. 끝까지 들어오게."]'];
+      this.cb.onCaption?.(lines[Math.floor(this.R() * lines.length)]);
+      this.cb.onScare?.('alarm');
+      return;
+    }
     if (this.kind === 'study') {
       // 촛불·샹들리에가 한꺼번에 꺼지고, 어둠 속에 형체가 섰다가 사라진다 + 속삭임
       const sec = 1.4 + this.R() * 0.6;

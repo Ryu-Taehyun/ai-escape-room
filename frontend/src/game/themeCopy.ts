@@ -1,8 +1,8 @@
 // 테마별 화면 문구 (공포 / 이집트 / 기본)
-export type ThemeKind = 'study' | 'horror' | 'egypt' | 'neutral';
+export type ThemeKind = 'study' | 'horror' | 'egypt' | 'vault' | 'neutral';
 
 export function themeKind(decor?: string): ThemeKind {
-  return decor === 'study' ? 'study' : decor === 'server' ? 'horror' : decor === 'pillar' ? 'egypt' : 'neutral';
+  return decor === 'study' ? 'study' : decor === 'server' ? 'horror' : decor === 'pillar' ? 'egypt' : decor === 'vault' ? 'vault' : 'neutral';
 }
 
 export interface ThemeCopy {
@@ -133,6 +133,51 @@ export const COPY: Record<ThemeKind, ThemeCopy> = {
     toLobby: '처음으로',
     timerLabel: '격리까지',
     scareText: '…방금 뭐였지?',
+  },
+  // 한밤의 금고: 허니팟 — 쉬운 침입이 사실은 은행이 깔아 둔 미끼였다
+  vault: {
+    introEyebrow: 'OPERATION · 02:14 · 중앙은행 지하 3층',
+    introTitle: '모든 게 계획보다 쉽다. 너무 쉽다.',
+    introLines: [
+      '비 오는 새벽, 당신은 중앙은행 지하 금고층으로 이어지는 직원 통로에 들어섰다.',
+      '내부자가 넘겨 준 정보는 정확했다. 카메라 회전표도, 순찰 시간도, 떨어진 메모까지.',
+      '단서를 맞춰 단말기를 하나씩 풀고, 장부에 없는 금고를 지나 비상구로 빠져나가라.',
+      '…다만 천장의 카메라들이, 왠지 계속 이쪽을 보고 있다.',
+    ],
+    introAction: '클릭해서 통로로 들어간다',
+    controls: 'WASD 이동 · Shift 달리기 · C 웅크리기 · E 조사 · F 손전등 · I 작전 노트 · M 금고층 도면',
+    focusVerb: { puzzle: '단말기에 접속한다', clue: '확인한다', minigame: '손을 쓴다', door: '강철문을 확인한다' },
+    puzzleSystem: 'VAULT OS 7.2 · 보안 단말기',
+    puzzleBoot: (room) => [`구역: ${room}`, '카드 인증 ........ 생략됨', '※ 이상하다. 보안 등급이 최저로 내려가 있다.', '인증 코드를 입력하시오.'],
+    prompt: '₩',
+    inputPlaceholder: '인증 코드 입력',
+    submit: '승인',
+    hint: '내부자 무전',
+    close: '단말기에서 물러난다',
+    granted: '승인 — 잠금 볼트가 풀렸다',
+    denied: '거부 — 어딘가에서 짧은 경보가 울렸다 꺼진다',
+    solvedNeedKey: (r) => `단말기는 풀렸다. 하지만 강철문은 ${r} 없이는 열리지 않는다.`,
+    hintLabel: '내부자 무전',
+    cluesHeader: '확보한 정보',
+    cluesMissing: '아직 확인하지 않은 것이 이 구역 어딘가에 있다.',
+    clueNew: '작전 노트에 기록',
+    clueOld: '이미 기록함',
+    doorLocked: '강철문이 잠겨 있다. 잠금 볼트가 꿈쩍도 하지 않는다',
+    needPuzzle: '보안 단말기 승인',
+    minigameFrame: '금고층 장치',
+    minigameStart: '작업을 시작한다',
+    minigameRetry: '다시 시도한다',
+    minigameDone: '이미 손에 넣었다. 강철문으로 가서 E.',
+    inventoryTitle: '작전 노트',
+    inventoryEmpty: '아직 기록한 것이 없다. 반짝이는 서류와 화면을 확인해 보자.',
+    mapTitle: '금고층 도면 — 지하 3층',
+    escapedTitle: '탈출…한 걸까',
+    escapedText: '비상구 밖은 아직 비가 내린다. 골목 끝에 검은 차 한 대가 시동을 켠 채 서 있다. "수고했어. 녹화는 다 됐어."',
+    failedTitle: '봉쇄',
+    failedText: '셔터가 내려왔다. 관제실 스피커에서 차분한 목소리가 흘러나온다. "처음부터 다 보고 있었습니다."',
+    toLobby: '처음으로',
+    timerLabel: '경비 교대까지',
+    scareText: '…카메라가 나를 보고 있다',
   },
   egypt: {
     introEyebrow: '기원전 1323년 — 봉인된 무덤',

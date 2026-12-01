@@ -4,6 +4,7 @@
 //                 '게임을 멈추지 않는 카드' 방식으로 다시 만든 것
 //   공포: 찢어진 메모 / 공책 / 화이트보드 / 상자 라벨
 //   이집트: 파피루스 / 석판 음각
+//   한밤의 금고: 단말기 출력지(감열지) / 고객 장부 / 본사 공문 / 정책 카드 / 구겨진 메모 + 붉은 '확보' 도장
 // 전용 화면용 정보는 단서 글에서 뽑는다 (clueParse) — 형식이 맞지 않으면 일반 문서로 표시.
 import type { ReactNode } from 'react';
 import type { ClueObject } from '../types';
@@ -26,6 +27,13 @@ function variant(kind: ThemeKind, obj: ClueObject): string {
     if (obj === 'board') return 'bloodwall';
     if (obj === 'box' || obj === 'jar') return 'tag';
     return 'letter';
+  }
+  if (kind === 'vault') {
+    if (obj === 'tablet') return 'receipt';
+    if (obj === 'book') return 'ledger';
+    if (obj === 'board') return 'notice';
+    if (obj === 'box' || obj === 'jar') return 'policy';
+    return 'memo';
   }
   if (kind === 'egypt') return ['tablet', 'statue', 'board'].includes(obj) ? 'stone' : 'papyrus';
   if (kind === 'horror') {
@@ -155,6 +163,14 @@ function ShelfView({ text }: { text: string }) {
   );
 }
 
+/** 금고 테마: 문서 종류마다 다른 머리글 */
+const VAULT_HEAD: Record<string, string> = {
+  receipt: 'VAULT OS 7.2 · 출력',
+  ledger: '中央銀行 · 장부',
+  notice: '中央銀行 본사 · 공문',
+  policy: '보안 정책 카드',
+};
+
 /** 전용 화면 + 원문(전용 화면에서 이미 보이는 줄은 생략) */
 function richBody(doc: ClueDocData): ReactNode | null {
   switch (doc.object) {
@@ -208,8 +224,11 @@ function richBody(doc: ClueDocData): ReactNode | null {
 
 export default function ClueDoc({ doc, kind, copy }: { doc: ClueDocData; kind: ThemeKind; copy: ThemeCopy }) {
   const rich = RICH_OBJECTS.includes(doc.object) ? richBody(doc) : null;
+  const v = variant(kind, doc.object);
+  const head = kind === 'vault' && !rich ? VAULT_HEAD[v] : undefined;
   return (
-    <div className={`clue-doc doc-${rich ? `rich rich-${doc.object}` : variant(kind, doc.object)}`} key={doc.key} role="status">
+    <div className={`clue-doc doc-${rich ? `rich rich-${doc.object}` : v}`} key={doc.key} role="status">
+      {head && <div className="doc-head">{head}</div>}
       <div className="doc-label">{doc.label}</div>
       {rich ?? (
         <div className="doc-text">

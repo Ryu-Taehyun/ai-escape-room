@@ -71,13 +71,14 @@ function nextObjective(room: SessionRoom | undefined, kind: ThemeKind, isLast: b
   if (!room) return '';
   const egypt = kind === 'egypt';
   const study = kind === 'study';
+  const vault = kind === 'vault';
   if (room.status === 'locked') return '이 방은 아직 잠겨 있다';
-  if (room.status === 'cleared') return isLast ? '탈출구가 열렸다!' : egypt ? '다음 방으로 가는 돌문이 열렸다' : study ? '다음 방으로 가는 문이 열렸다' : '다음 구역으로 이동하라';
+  if (room.status === 'cleared') return isLast ? '탈출구가 열렸다!' : egypt ? '다음 방으로 가는 돌문이 열렸다' : vault ? '다음 구역 강철문의 잠금이 풀렸다' : study ? '다음 방으로 가는 문이 열렸다' : '다음 구역으로 이동하라';
   const found = room.clues.filter((c) => c.found).length;
   const mg = room.minigame;
   if (room.has_puzzle && !room.puzzle_solved) {
-    if (found < room.clues.length) return `방을 조사해 단서를 찾아라 (${found}/${room.clues.length})`;
-    return egypt ? '제단의 비문에 답을 새겨라' : study ? '책상 위 번호 자물쇠를 풀어라' : '단말기에 접속해 암호를 풀어라';
+    if (found < room.clues.length) return vault ? `구역을 뒤져 정보를 모아라 (${found}/${room.clues.length})` : `방을 조사해 단서를 찾아라 (${found}/${room.clues.length})`;
+    return egypt ? '제단의 비문에 답을 새겨라' : vault ? '보안 단말기에 인증 코드를 입력하라' : study ? '책상 위 번호 자물쇠를 풀어라' : '단말기에 접속해 암호를 풀어라';
   }
   if (mg && !mg.key_obtained) return `「${mg.title}」에 도전해 ${mg.reward}을(를) 얻어라`;
   if (mg && !mg.key_used) return `문으로 가서 ${mg.reward}을(를) 사용하라`;
@@ -100,7 +101,7 @@ export default function Game({ sessionId, playerName, onExit, onRestart }: Props
   const [clueDoc, setClueDoc] = useState<ClueDocData | null>(null);
   const [lastClue, setLastClue] = useState<ClueDocData | null>(null);
   const [toast, setToast] = useState<Toast | null>(null);
-  const [scare, setScare] = useState<'' | 'blackout' | 'rumble' | 'ghost'>('');
+  const [scare, setScare] = useState<'' | 'blackout' | 'rumble' | 'ghost' | 'alarm'>('');
   const [stamina, setStamina] = useState({ v: 1, ex: false });
   const [marks, setMarks] = useState<MapMark[]>([]);
   const [captions, setCaptions] = useState<Caption[]>([]);
@@ -567,7 +568,7 @@ export default function Game({ sessionId, playerName, onExit, onRestart }: Props
         </div>
         <div className="row">
           <button onClick={() => openModal({ kind: 'inventory' })} title="인벤토리 (I)">
-            {kind === 'egypt' ? '📜' : kind === 'study' ? '📓' : '🗂'} <kbd>I</kbd>
+            {kind === 'egypt' ? '📜' : kind === 'study' ? '📓' : kind === 'vault' ? '💼' : '🗂'} <kbd>I</kbd>
             {clueCount + keyCount > 0 && (
               <span className="badge">
                 {clueCount}
@@ -591,7 +592,7 @@ export default function Game({ sessionId, playerName, onExit, onRestart }: Props
       {loading && !waiting && (
         <div className="loading-screen">
           <div className="loading-spinner" />
-          <div>{kind === 'egypt' ? '무덤 안으로 들어가는 중…' : kind === 'horror' ? '시설에 접속하는 중…' : kind === 'study' ? '빗속에서 저택 문을 두드리는 중…' : '방을 준비하는 중…'}</div>
+          <div>{kind === 'egypt' ? '무덤 안으로 들어가는 중…' : kind === 'horror' ? '시설에 접속하는 중…' : kind === 'study' ? '빗속에서 저택 문을 두드리는 중…' : kind === 'vault' ? '금고층 보안 시스템에 접속하는 중…' : '방을 준비하는 중…'}</div>
         </div>
       )}
 

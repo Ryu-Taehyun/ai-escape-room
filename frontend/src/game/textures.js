@@ -624,6 +624,25 @@ export function signPlate(text, kind = 'horror', seed = 14) {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(text, W / 2, H / 2 + 2, W - 90);
+  } else if (kind === 'vault') {
+    // 한밤의 금고: 짙은 녹색 바탕 + 황동 테두리 + 금박 글자
+    ctx.fillStyle = '#0f1f17';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#c9a050';
+    ctx.lineWidth = 5;
+    roundRect(ctx, 12, 12, W - 24, H - 24, 6);
+    ctx.stroke();
+    ctx.lineWidth = 1.5;
+    roundRect(ctx, 20, 20, W - 40, H - 40, 4);
+    ctx.stroke();
+    const gold = ctx.createLinearGradient(0, 30, 0, H - 30);
+    gold.addColorStop(0, '#f6dc94');
+    gold.addColorStop(1, '#a8812e');
+    ctx.fillStyle = gold;
+    ctx.font = 'bold 40px "Gowun Batang", serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, W / 2, H / 2 + 2, W - 90);
   } else if (kind === 'egypt') {
     ctx.fillStyle = '#b8945d';
     ctx.fillRect(0, 0, W, H);
